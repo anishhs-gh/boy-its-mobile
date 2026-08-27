@@ -1,0 +1,215 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Boy, It&rsquo;s Mobile — Settings</title>
+<link rel="stylesheet" href="ui.css">
+<body>
+  <div class="options-page">
+    <div class="brand">
+      <img src="icons/icon-on-128.png" alt="">
+      <span class="name">Boy, It&rsquo;s Mobile
+        <span class="tagline">Force Desktop to Mobile &middot; settings</span>
+      </span>
+    </div>
+
+    <section>
+      <h2>Default device</h2>
+      <p>Applied to a site or tab when you first switch it on. Each tab and each
+         always-on site then keeps its own device — changing one never changes another.</p>
+      <div class="row">
+        <span class="label">Device</span>
+        <select id="defaultProfile"></select>
+      </div>
+    </section>
+
+    <section>
+      <h2>Signals</h2>
+      <p>Extra lies for sites that aren't convinced by the user agent alone.
+         These are global and apply wherever mobile mode is on.</p>
+      <div class="row">
+        <span class="label">Spoof <code>screen.width</code> / <code>height</code>
+          <span class="note">Never touches innerWidth/innerHeight — the window stays full size.</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="spoofScreen"><span class="track"></span></span>
+      </div>
+      <div class="row">
+        <span class="label">Spoof CPU cores and memory
+          <span class="note">navigator.hardwareConcurrency and deviceMemory.</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="spoofHardware"><span class="track"></span></span>
+      </div>
+      <div class="row">
+        <span class="label">Log to the page console
+          <span class="note">Prints a banner listing what was overridden.</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="verbose"><span class="track"></span></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Behaviour</h2>
+      <div class="row">
+        <span class="label">Reload the tab automatically
+          <span class="note">A user agent is only read at navigation time, so a change does
+            nothing until the page reloads. Turn this off to reload by hand — useful when
+            you have unsaved form input or a page you don't want to lose.</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="autoReload"><span class="track"></span></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Custom devices</h2>
+      <p>Start from a built-in, change what you need. Client Hint headers are derived
+         from these fields, so the headers and the JavaScript can't disagree.</p>
+      <ul id="customList"></ul>
+      <div class="actions">
+        <button class="ghost" id="newCustom">New device</button>
+        <select id="cloneFrom" title="Start from"></select>
+      </div>
+
+      <div class="card" id="editor" hidden>
+        <div class="field">
+          <label for="f-label">Name</label>
+          <input type="text" id="f-label" placeholder="My phone">
+        </div>
+        <div class="field">
+          <label for="f-ua">User agent</label>
+          <textarea id="f-ua" spellcheck="false"></textarea>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="f-platform">navigator.platform</label>
+            <input type="text" id="f-platform">
+          </div>
+          <div class="field">
+            <label for="f-vendor">navigator.vendor</label>
+            <input type="text" id="f-vendor">
+          </div>
+          <div class="field">
+            <label for="f-touch">maxTouchPoints</label>
+            <input type="number" id="f-touch" min="0" max="20">
+          </div>
+          <div class="field">
+            <label for="f-sw">screen width × height</label>
+            <div style="display:flex;gap:6px">
+              <input type="number" id="f-sw" min="0" style="width:50%">
+              <input type="number" id="f-sh" min="0" style="width:50%">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="label">Sends Client Hints
+            <span class="note">On for Chromium (Android). Off for Safari, which sends none —
+              the headers are stripped and <code>navigator.userAgentData</code> is removed.</span>
+          </span>
+          <span class="switch"><input type="checkbox" id="f-ch"><span class="track"></span></span>
+        </div>
+
+        <div id="chFields">
+          <div class="grid">
+            <div class="field">
+              <label for="f-ch-platform">Sec-CH-UA-Platform</label>
+              <input type="text" id="f-ch-platform" placeholder="Android">
+            </div>
+            <div class="field">
+              <label for="f-ch-version">Platform version</label>
+              <input type="text" id="f-ch-version" placeholder="14.0.0">
+            </div>
+            <div class="field">
+              <label for="f-ch-model">Model</label>
+              <input type="text" id="f-ch-model" placeholder="Pixel 8">
+            </div>
+            <div class="field">
+              <label for="f-ch-chrome">Chrome version</label>
+              <input type="text" id="f-ch-chrome" placeholder="138.0.0.0">
+            </div>
+          </div>
+          <div class="row">
+            <span class="label">Sec-CH-UA-Mobile
+              <span class="note">Off marks it a tablet (<code>?0</code>).</span>
+            </span>
+            <span class="switch"><input type="checkbox" id="f-ch-mobile"><span class="track"></span></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="saveCustom">Save</button>
+          <button class="ghost" id="cancelCustom">Cancel</button>
+          <span class="hint warn" id="editorHint"></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>User scripts</h2>
+      <p>Your own JavaScript, run in the page at <code>document_start</code> — but only in
+         a tab where mobile mode is on, and only after the device overrides are in place,
+         so <code>navigator</code> already reads as the phone when your code runs.</p>
+      <div class="notice" id="userScriptsNotice" hidden></div>
+      <ul id="scriptList"></ul>
+      <div class="actions">
+        <button class="ghost" id="newScript">New script</button>
+      </div>
+
+      <div class="card" id="scriptEditor" hidden>
+        <div class="grid">
+          <div class="field">
+            <label for="s-label">Name</label>
+            <input type="text" id="s-label" placeholder="Unlock swipe carousel">
+          </div>
+          <div class="field">
+            <label for="s-hosts">Runs on</label>
+            <input type="text" id="s-hosts" placeholder="blank = every enabled site">
+          </div>
+        </div>
+        <div class="field">
+          <label for="s-code">Script</label>
+          <div class="editor">
+            <pre class="hl" aria-hidden="true"><code id="s-hl"></code></pre>
+            <textarea id="s-code" spellcheck="false" autocapitalize="off"
+                      autocorrect="off" wrap="off"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="saveScript">Save</button>
+          <button class="ghost" id="cancelScript">Cancel</button>
+          <span class="hint warn" id="scriptHint"></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Always-on sites</h2>
+      <p>Every tab of these sites is mobile without toggling — this is a <em>behaviour</em>,
+         separate from site access below. Granting access alone does not switch a site on.
+         Everything not listed here is per-tab and off by default.</p>
+      <ul id="remembered"></ul>
+      <div class="addrow">
+        <input type="text" id="addHost" placeholder="example.com">
+        <button class="ghost" id="addSite">Add site</button>
+      </div>
+      <div class="hint" id="addHint"></div>
+    </section>
+
+    <section>
+      <h2>Site access</h2>
+      <p>Sites this extension is <em>permitted</em> to read. It ships with none and asks one
+         site at a time. A site can be listed here and still be off — access is permission,
+         not behaviour. Revoking removes the permission and forgets the site.</p>
+      <ul id="granted"></ul>
+    </section>
+
+    <div class="foot">
+      <span>Boy, It&rsquo;s Mobile &middot; by
+        <a href="https://github.com/anishhs-gh" target="_blank" rel="noreferrer">Anish Shekh</a>
+      </span>
+      <a id="about">About, privacy &amp; terms</a>
+    </div>
+
+  </div>
+  <iframe id="checker" src="sandbox.html" hidden></iframe>
+  <script src="config.js"></script>
+  <script src="validate.js"></script>
+  <script src="options.js"></script>
+</body>

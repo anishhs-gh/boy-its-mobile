@@ -1,0 +1,20 @@
+name: CI
+
+# Runs on every push to any branch and on every pull request; merges are
+# covered by the push that lands on the target branch.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # The extension has no dependencies and no build step, so there is
+      # nothing to install — check.js runs on Node built-ins alone.
+      - run: node scripts/check.js

@@ -1,0 +1,7 @@
+# Build output — reproducible from source with `node scripts/package.js`.
+dist/
+
+# Claude Code session state.
+.claude/
+
+.DS_Store

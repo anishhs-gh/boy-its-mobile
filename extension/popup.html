@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="ui.css">
+<body class="popup">
+  <div class="wrap">
+    <div class="brand">
+      <img src="icons/icon-on-48.png" alt="">
+      <span class="name">Boy, It&rsquo;s Mobile
+        <span class="tagline">Force Desktop to Mobile</span>
+      </span>
+    </div>
+    <div class="site" id="site">…</div>
+    <div class="sub" id="sub">&nbsp;</div>
+
+    <div class="row primary">
+      <span class="label">Mobile mode</span>
+      <span class="switch">
+        <input type="checkbox" id="power"><span class="track"></span>
+      </span>
+    </div>
+
+    <div class="row" id="scopeRow">
+      <span class="label">Applies to
+        <span class="note" id="scopeNote">This tab only</span>
+      </span>
+      <div class="seg">
+        <label><input type="radio" name="scope" value="tab" id="scopeTab"><span>This tab</span></label>
+        <label><input type="radio" name="scope" value="site" id="scopeSite"><span>This site</span></label>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="label">Device</span>
+      <select id="profile"></select>
+    </div>
+
+    <details class="adv">
+      <summary>Signals</summary>
+      <div class="row">
+        <span class="label">Spoof <code>screen</code> size
+          <span class="note">Never innerWidth/innerHeight</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="spoofScreen"><span class="track"></span></span>
+      </div>
+      <div class="row">
+        <span class="label">Spoof CPU &amp; memory</span>
+        <span class="switch"><input type="checkbox" id="spoofHardware"><span class="track"></span></span>
+      </div>
+      <div class="row">
+        <span class="label">Log to page console</span>
+        <span class="switch"><input type="checkbox" id="verbose"><span class="track"></span></span>
+      </div>
+      <div class="row">
+        <span class="label">Auto-reload on change
+          <span class="note">Off: reload by hand to apply</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="autoReload"><span class="track"></span></span>
+      </div>
+    </details>
+
+    <div class="hint" id="hint"></div>
+
+    <div class="foot">
+      <span><a id="opts">Settings</a> &middot; <a id="about">About</a></span>
+      <span id="footNote">reloads the tab</span>
+    </div>
+  </div>
+  <script src="validate.js"></script>
+  <script src="popup.js"></script>
+</body>

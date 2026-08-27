@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>force-mobile syntax checker</title>
+<!--
+  MV3 forbids evaluating strings on extension pages (script-src 'self'), which
+  is exactly what a syntax check needs. Sandboxed pages get their own relaxed
+  CSP and no chrome.* access, so parsing untrusted-ish text here is both
+  permitted and contained: nothing it evaluates can touch extension state.
+  The code is only ever *parsed*, never run.
+-->
+<script src="sandbox.js"></script>

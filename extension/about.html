@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Boy, It&rsquo;s Mobile — About</title>
+<link rel="stylesheet" href="ui.css">
+<body>
+  <div class="options-page">
+    <div class="brand">
+      <img src="icons/icon-on-128.png" alt="">
+      <span class="name">Boy, It&rsquo;s Mobile
+        <span class="tagline">Force Desktop as Mobile</span>
+      </span>
+    </div>
+
+    <section>
+      <h2>About</h2>
+      <p>Make any site treat a tab as a phone, while your window stays exactly as big as
+         you sized it — no shrunken viewport, no device toolbar. Built for checking how a
+         site responds to a mobile client at a size you can actually read.</p>
+      <div class="row">
+        <span class="label">Version</span>
+        <code id="version">—</code>
+      </div>
+      <div class="row">
+        <span class="label">Author</span>
+        <span>Anish Shekh</span>
+      </div>
+      <div class="row">
+        <span class="label">Links</span>
+        <span>
+          <a href="https://github.com/anishhs-gh/boy-its-mobile" target="_blank" rel="noreferrer">Repository</a> ·
+          <a href="https://github.com/anishhs-gh" target="_blank" rel="noreferrer">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/anishsh" target="_blank" rel="noreferrer">LinkedIn</a>
+        </span>
+      </div>
+      <div class="row">
+        <span class="label">Licence</span>
+        <span>MIT</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <p>Collects nothing. Sends nothing. There is no server, no analytics, no telemetry,
+         no account, and the extension makes no network request of its own.</p>
+      <ul>
+        <li><span class="grow">Settings, always-on sites, custom devices, your scripts</span>
+            <span class="tag">chrome.storage.local — this browser only</span></li>
+        <li><span class="grow">Which tabs are switched on</span>
+            <span class="tag">chrome.storage.session — cleared when Chrome closes</span></li>
+        <li><span class="grow">The active device payload</span>
+            <span class="tag">the page's own storage — cleared with the tab</span></li>
+      </ul>
+      <p style="margin-top:12px">It ships with <b>no site access at all</b> and asks for one
+         site at a time, only when you switch it on there. On a granted site it rewrites your
+         outgoing <code>User-Agent</code> and <code>Sec-CH-UA-*</code> headers and overrides
+         device-related JavaScript. It does not read page content, form input, cookies, or
+         credentials. Revoke any site under <b>Settings → Site access</b>.</p>
+      <div class="notice">Full policy: <code>PRIVACY.md</code> in the repository.</div>
+    </section>
+
+    <section>
+      <h2>Terms</h2>
+      <p>Free software under the MIT Licence, provided <b>as is</b>, with no warranty. It makes
+         your browser misreport itself, which sites do not expect — pages may break or behave
+         oddly. You use it at your own risk.</p>
+      <p>It is a developer and testing tool. You are responsible for how you use it: don't use
+         it to breach a site's terms, evade access controls or paywalls, or do anything unlawful
+         where you are. Scripts you write run with the same reach as the page's own JavaScript
+         and are entirely your responsibility.</p>
+      <p>Not affiliated with Google, Apple, Samsung, or any site you use it on. Device names and
+         user-agent strings identify the browsers being emulated and belong to their owners.</p>
+      <div class="notice">Full terms: <code>TERMS.md</code> in the repository.</div>
+    </section>
+
+    <div class="foot"><a id="back">← Back to settings</a></div>
+  </div>
+  <script src="about.js"></script>
+</body>

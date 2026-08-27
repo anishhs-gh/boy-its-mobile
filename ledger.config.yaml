@@ -1,0 +1,38 @@
+# Ledger — AI-powered release notes (https://github.com/anishhs-gh/ledger)
+#
+# Read by the "Generate release notes with ledger" step in
+# .github/workflows/release.yml. The API key is deliberately NOT stored here —
+# ledger reads it from the LEDGER_API_KEY environment variable, which the
+# workflow supplies from the repository secret of the same name.
+
+# An OpenAI-compatible endpoint (anything speaking /v1/chat/completions).
+provider: openai-compatible
+
+# Base URL is deliberately NOT set here. The endpoint is a private tunnel to a
+# self-hosted model server, so its hostname is kept out of the repo and supplied
+# at run time instead:
+#
+#   CI    — repository SECRET LEDGER_BASE_URL, passed through by release.yml.
+#           A secret, not a variable: this repo is public, so its Actions logs
+#           are too, and only secrets are masked in them.
+#   local — export LEDGER_BASE_URL=https://<host>/v1
+#
+# LEDGER_BASE_URL overrides any `baseURL:` set here, and an unset repo secret
+# arrives as an empty string, which ledger ignores. With no base URL from either
+# source ledger exits 2 with a clear message and the release falls back to the
+# CHANGELOG entry rather than being blocked.
+
+# Model served by that endpoint.
+model: cx/gpt-5.4-mini
+
+# Default audience when --audience isn't passed: engineering | business | qa
+# audience: engineering
+
+# Cap per-file diff lines sent to the AI — trims tokens on very large releases.
+# maxDiffLines: 100
+
+# Max tokens for the AI's response (default 4096).
+# maxTokens: 4096
+
+# Per-request timeout in milliseconds (default 60000).
+# timeout: 60000
